@@ -130,6 +130,7 @@
     <ClCompile Include="GameView.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerData.cpp" />
+    <ClCompile Include="Skill.cpp" />
     <ClCompile Include="teamRPG.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -140,7 +141,7 @@
     <ClInclude Include="GameView.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerData.h" />
-    <ClInclude Include="Spell.h" />
+    <ClInclude Include="Skill.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
