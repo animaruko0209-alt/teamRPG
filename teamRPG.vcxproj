@@ -129,7 +129,7 @@
     <ClCompile Include="GameModel.cpp" />
     <ClCompile Include="GameView.cpp" />
     <ClCompile Include="Player.cpp" />
-    <ClCompile Include="PlayerData.cpp" />
+    <ClCompile Include="PlayerFactory.cpp" />
     <ClCompile Include="Skill.cpp" />
     <ClCompile Include="teamRPG.cpp" />
   </ItemGroup>
@@ -141,6 +141,7 @@
     <ClInclude Include="GameView.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerData.h" />
+    <ClInclude Include="PlayerFactory.h" />
     <ClInclude Include="Skill.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
