@@ -30,6 +30,9 @@ namespace Tower
     public:
         UnitPool() = default;
 
+        // PlayerFactory に登録された販売用キャラで在庫を作る。
+        static UnitPool FromPlayerFactory();
+
         // --------------------------------------------------------------------
         // キャラを登録する（ゲーム開始時に全キャラ分呼ぶ）
         //   id   : キャラID
@@ -107,7 +110,7 @@ namespace Tower
     // Shop（階層間ショップ）
     //
     // 【使い方の流れ】
-    //   1. ゲーム開始時に UnitPool を作り、全キャラを RegisterUnit する
+    //   1. ゲーム開始時に UnitPool::FromPlayerFactory() で在庫を作る
     //   2. Shop を作る（UnitPool と乱数のシード値を渡す）
     //   3. 階層をクリアするたびに Open(クリアした階層) を呼ぶ
     //   4. プレイヤーの操作に応じて Buy / Reroll / Sell / ToggleLock を呼ぶ
@@ -200,6 +203,9 @@ namespace Tower
 
         // 5枠の中身（キャラID）。空き枠は NoUnit
         const std::array<UnitId, ShopSlotCount>& GetSlots() const { return m_slots; }
+
+        // 指定した枠の購入価格（G）。空き枠や範囲外なら0。
+        int GetSlotPrice(int slot) const;
 
         // 今の出現率に使っている階層（1〜10）
         int GetOddsFloor() const { return m_oddsFloor; }

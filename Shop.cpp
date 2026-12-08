@@ -1,5 +1,7 @@
 ﻿#include "Shop.h"
 
+#include "PlayerFactory.h"
+
 #include <algorithm>
 
 namespace Tower
@@ -38,6 +40,20 @@ namespace Tower
     // ============================================================
     // UnitPool
     // ============================================================
+
+    UnitPool UnitPool::FromPlayerFactory()
+    {
+        UnitPool pool;
+        for (const PlayerData& data : PlayerFactory::GetDataList())
+        {
+            // ID 0 は未登録キャラを生成するときに使う予備データ。
+            if (data.id != 0)
+            {
+                pool.RegisterUnit(data.id, data.cost);
+            }
+        }
+        return pool;
+    }
 
     int UnitPool::CopiesPerUnit(int cost)
     {
@@ -182,6 +198,12 @@ namespace Tower
     void Shop::ReleaseAll()
     {
         ReturnSlotsToPool();
+    }
+
+    int Shop::GetSlotPrice(int slot) const
+    {
+        if (slot < 0 || slot >= ShopSlotCount) return 0;
+        return m_pool.GetCost(m_slots[slot]);
     }
 
     std::array<int, CostTierCount> Shop::GetOdds(int floor)
