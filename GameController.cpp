@@ -2,6 +2,11 @@
 
 #include <iostream>
 
+GameController::GameController()
+    : floorcontroller(floormodel, floorview)
+{
+}
+
 void GameController::Init()
 {
 }
