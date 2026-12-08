@@ -10,12 +10,22 @@ FloorModel::Phase FloorControl::CurrentPhase() const
     return model_.CurrentPhase();
 }
 
-bool FloorControl::RecordBattleResult(bool won)
+bool FloorControl::RecordBattleResult(bool won, std::ostream& output)
 {
-    return model_.RecordBattleResult(won);
+    const bool recorded = model_.RecordBattleResult(won);
+    if (recorded && CurrentPhase() == FloorModel::Phase::Cleared)
+    {
+        view_.ShowClear(output, FloorModel::LastFloor);
+    }
+    return recorded;
 }
 
-bool FloorControl::LeaveShop()
+bool FloorControl::LeaveShop(std::ostream& output)
 {
-    return model_.LeaveShop();
+    const bool advanced = model_.LeaveShop();
+    if (advanced)
+    {
+        ShowCurrentFloor(output);
+    }
+    return advanced;
 }
