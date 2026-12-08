@@ -1,7 +1,7 @@
 #pragma once
 #include "GameModel.h"
 #include "GameView.h"
-#include "FloorControl.h"
+#include "FloorController.h"
 
 class GameController
 {
@@ -12,6 +12,6 @@ public:
 
 private:
     GameModel gamemodel;
-    FloorControl floorcontrol;
+    FloorController floorcontroller;
     GameView gameview;
 };

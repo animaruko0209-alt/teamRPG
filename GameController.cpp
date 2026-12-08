@@ -13,5 +13,5 @@ void GameController::Update()
 void GameController::Draw()
 {
     gameview.Draw(gamemodel, std::cout);
-    floorcontrol.ShowCurrentFloor(std::cout);
+    floorcontroller.ShowCurrentFloor(std::cout);
 }
