@@ -1,77 +1,25 @@
 #include "Enemy.h"
-
 #include <algorithm>
-
-Enemy::Enemy(const EnemyData& data)
-    : initialData_(data) {
-    Init();
+#include <utility>
+Enemy::Enemy(int id, std::string name, int hp, int field)
+    : id_(id), hp_(hp), maxHP_(hp), field_(field), maxField_(field), name_(std::move(name)) {
+}
+void Enemy::Heal(int amount) { hp_ += std::min(std::max(0, amount), maxHP_ - hp_); }
+void Enemy::SetField(int amount) { field_ = std::clamp(amount, 0, maxField_); }
+std::string Enemy::GetStatus() const {
+    return name_ + " HP: " + std::to_string(hp_) + "/" + std::to_string(maxHP_) + " AT: " + std::to_string(field_);
+}
+HitResult Enemy::TakeDamage(int damage, HitPart part) {
+    if (IsDead() || part != HitPart::Body) return { 0,0,"UŒ‚‘ÎÛ‚ª–³Œø" };
+    damage = std::max(0, damage);
+    int absorbed = std::min(field_, damage); field_ -= absorbed;
+    int dealt = std::min(hp_, damage - absorbed); hp_ -= dealt;
+    return { absorbed, dealt, "UŒ‚–½’†" };
+}
+ActionResult Enemy::Act(const std::vector<TargetInfo>& targets) {
+    std::vector<TargetInfo> alive;
+    for (const auto& t : targets) if (t.hp > 0) alive.push_back(t);
+    if (IsDead() || alive.empty()) return { "s“®‚È‚µ", {} };
+    auto result = OnAct(alive); ++turn_; return result;
 }
 
-void Enemy::Init() {
-    hp_ = initialData_.hp;
-    mp_ = initialData_.mp;
-}
-
-void Enemy::Reset() {
-    Init();
-}
-
-int Enemy::GetId() const {
-    return initialData_.id;
-}
-
-const std::string& Enemy::GetName() const {
-    return initialData_.name;
-}
-
-int Enemy::GetHp() const {
-    return hp_;
-}
-
-int Enemy::GetMaxHp() const {
-    return initialData_.hp;
-}
-
-int Enemy::GetMp() const {
-    return mp_;
-}
-
-int Enemy::GetMaxMp() const {
-    return initialData_.mp;
-}
-
-int Enemy::GetAttack() const {
-    return initialData_.attack;
-}
-
-int Enemy::GetDefense() const {
-    return initialData_.defense;
-}
-
-int Enemy::GetSpeed() const {
-    return initialData_.speed;
-}
-
-int Enemy::GetCriticalRate() const {
-    return initialData_.criticalRate;
-}
-
-int Enemy::GetGold() const {
-    return initialData_.gold;
-}
-
-int Enemy::GetExp() const {
-    return initialData_.exp;
-}
-
-void Enemy::TakeDamage(int damage) {
-    if (damage <= 0 || IsDead()) {
-        return;
-    }
-
-    hp_ = std::max(0, hp_ - damage);
-}
-
-bool Enemy::IsDead() const {
-    return hp_ <= 0;
-}
