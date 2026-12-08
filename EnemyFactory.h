@@ -1,12 +1,6 @@
 #pragma once
-#pragma once
-
-#include <memory>
-
 #include "Enemy.h"
+constexpr int EnemyCount = 10;
+// –³Œø‚ÈID‚È‚ç nullptr ‚ğ•Ô‚·B
+std::unique_ptr<Enemy> CreateEnemy(int id);
 
-class EnemyFactory {
-public:
-    static std::unique_ptr<Enemy> CreateEnemy(int id);
-    static std::unique_ptr<Enemy> CreateEnemy(const EnemyData& data);
-};
