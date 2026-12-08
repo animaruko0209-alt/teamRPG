@@ -138,6 +138,7 @@
     <ClCompile Include="FloorControl.cpp" />
     <ClCompile Include="FloorModel.cpp" />
     <ClCompile Include="FloorView.cpp" />
+    <ClCompile Include="Attack.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Enemy.h" />
@@ -156,6 +157,7 @@
     <ClInclude Include="FloorControl.h" />
     <ClInclude Include="FloorModel.h" />
     <ClInclude Include="FloorView.h" />
+    <ClInclude Include="Attack.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
