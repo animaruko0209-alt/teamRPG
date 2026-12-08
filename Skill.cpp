@@ -58,6 +58,11 @@ namespace
                 { "A.T.フィールドバースト", 1.4, 5,  SkillTarget::Single },
                 { "終止符",               2.0, 10, SkillTarget::Single },
             } },
+            { "量産型", {
+                { "ランス突き",           1.0, 0,  SkillTarget::Single },
+                { "ロンギヌスの槍(コピー)", 1.4, 5,  SkillTarget::Single },
+                { "群れの襲撃",           1.2, 10, SkillTarget::All },
+            } },
             { "Default", {
                 { "たたかう",   1.0, 0,  SkillTarget::Single },
                 { "強攻撃",     1.4, 5,  SkillTarget::Single },
