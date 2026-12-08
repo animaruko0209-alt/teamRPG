@@ -12,5 +12,5 @@ public:
     void Draw();
 
 private:
-    GameController controller_;
+    GameController gamecontroller;
 };
