@@ -5,7 +5,10 @@ Enemy::Enemy(int id, std::string name, int hp, int field)
     : id_(id), hp_(hp), maxHP_(hp), field_(field), maxField_(field), name_(std::move(name)) {
 }
 void Enemy::Heal(int amount) { hp_ += std::min(std::max(0, amount), maxHP_ - hp_); }
-void Enemy::SetField(int amount) { field_ = std::clamp(amount, 0, maxField_); }
+void Enemy::SetField(int amount)
+{
+    field_ = std::min(std::max(amount, 0), maxField_);
+}
 std::string Enemy::GetStatus() const {
     return name_ + " HP: " + std::to_string(hp_) + "/" + std::to_string(maxHP_) + " AT: " + std::to_string(field_);
 }
