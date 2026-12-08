@@ -12,6 +12,6 @@ public:
 
 private:
     GameModel gamemodel;
-    FloorControl floorControl;
+    FloorControl floorcontrol;
     GameView gameview;
 };
