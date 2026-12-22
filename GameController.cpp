@@ -95,7 +95,7 @@ void GameController::VisitShop(Tower::Shop& shop, int target_floor)
     std::string starNotice;
     while (true)
     {
-        gameview.DrawShop(gamemodel, std::cout, starNotice);
+        gameview.DrawShop(gamemodel, std::cout, target_floor, starNotice);
         starNotice.clear();
         std::cout.flush();
 

@@ -131,6 +131,22 @@ inline void DrawSidePanel(const Battle& battle, std::ostream& output)
         WritePanelLine(output, row++, ""); // blank line
     }
 
+    // Enemy HP below the party.
+    const Enemy& enemy = battle.GetEnemy();
+    WritePanelLine(output, row++, "=== ENEMY ===");
+    WritePanelLine(output, row++, enemy.GetName());
+    WritePanelLine(output, row++,
+        std::string("HP \x1b[31m") +
+        MakeBar(enemy.GetHP(), enemy.GetMaxHP()) +
+        "\x1b[0m " +
+        std::to_string(enemy.GetHP()) + "/" +
+        std::to_string(enemy.GetMaxHP()));
+    if (enemy.GetField() > 0)
+    {
+        WritePanelLine(output, row++,
+            "Field " + std::to_string(enemy.GetField()));
+    }
+
     output << "\x1b[u"; // restore cursor
     output.flush();
 }

@@ -13,13 +13,16 @@ void GameView::Draw(const GameModel& model, std::ostream& output) const
         << "  Party: " << model.GetParty().GetMembers().size() << '\n';
 }
 
-void GameView::DrawShop(const GameModel& model, std::ostream& output, const std::string& notice) const
+void GameView::DrawShop(const GameModel& model, std::ostream& output,
+    int nextFloor,
+    const std::string& notice) const 
 {
     ClearScreen(output);
 
     const Tower::Shop& shop = model.GetShop();
 
-    output << "\n=== Shop ===\n";
+    output << "\n=== Shop ===  Next Floor: " << nextFloor << " / 10\n";
+
     if (!notice.empty())
     {
         output << notice;   // © ¯‚ªã‚ª‚Á‚½•ñ‚ð¶‘¤‚Ìã•”‚É•\Ž¦
