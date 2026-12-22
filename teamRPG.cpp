@@ -2,11 +2,13 @@
 
 #include <exception>
 #include <iostream>
+#include"SidePanel.h"
 
 int main()
 {
     try
     {
+        EnableSidePanel();
         Game game;
         game.Init();
         game.Update();

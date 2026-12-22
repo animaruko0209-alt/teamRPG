@@ -9,6 +9,7 @@
 #include "EnemyFactory.h"
 #include "ExpMoneyData.h"
 #include "Item.h"
+#include "SidePanel.h"
 
 namespace
 {
@@ -60,10 +61,13 @@ bool BattleController::Run(const Party::PlayerList& members, int floor,
     output << "Floor " << floor << " boss battle: " << battle.GetEnemy().GetName()
            << "\n";
 
+
+
     std::size_t shownLog = 0;
     const auto showNewLog = [&]() {
         view.DrawLog(battle, output, shownLog);
         shownLog = battle.GetLog().size();
+        DrawSidePanel(battle, output);
     };
 
     while (!battle.IsFinished())
@@ -74,6 +78,7 @@ bool BattleController::Run(const Party::PlayerList& members, int floor,
             return false;
         }
         view.DrawStatus(battle, output);
+        DrawSidePanel(battle, output);
 
         // 味方の行動（SPDが高い順）。
         for (const std::size_t fighterIndex : battle.GetTurnOrder())
@@ -96,6 +101,7 @@ bool BattleController::Run(const Party::PlayerList& members, int floor,
             while (true)
             {
                 view.DrawCommands(battle, fighterIndex, output);
+                DrawSidePanel(battle, output);
                 output.flush();
                 std::string command;
                 if (!(input >> command))
@@ -119,6 +125,7 @@ bool BattleController::Run(const Party::PlayerList& members, int floor,
                 else if (command == "2")
                 {
                     view.DrawSkillCommands(battle, fighterIndex, output);
+                    DrawSidePanel(battle, output);
                     output.flush();
                     std::string sub;
                     if (!(input >> sub))
@@ -141,6 +148,7 @@ bool BattleController::Run(const Party::PlayerList& members, int floor,
                 else if (command == "3")
                 {
                     view.DrawItemCommands(bag, output);
+                    DrawSidePanel(battle, output);
                     output.flush();
                     std::string sub;
                     if (!(input >> sub))
@@ -161,7 +169,9 @@ bool BattleController::Run(const Party::PlayerList& members, int floor,
                         if (acted)
                         {
                             output << Item::GetData(item).GetName()
-                                   << " を使った。\n";
+                                << " を使った。\n";
+                            output << player.GetName() << " のHP "
+                                << player.GetHp() << "/" << player.GetMaxHp() << "\n";
                         }
                     }
                 }
