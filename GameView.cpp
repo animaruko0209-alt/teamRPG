@@ -26,11 +26,7 @@ void GameView::DrawShop(const GameModel& model, std::ostream& output,
 
     if (!notice.empty())
     {
-<<<<<<< HEAD
-        output << notice;   // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ã‚ªï¿½ï¿½ï¿½ï¿½ï¿½ñ‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ìã•”ï¿½É•\ï¿½ï¿½
-=======
-        output << notice;   // © ¯‚ªã‚ª‚Á‚½•ñ‚ð¶‘¤‚Ìã•”‚É•\Ž¦
->>>>>>> master
+        output << notice;
     }
     Draw(model, output);
     output << "Lock: " << (shop.IsLocked() ? "ON" : "OFF") << '\n';
