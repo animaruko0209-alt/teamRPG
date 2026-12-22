@@ -1,6 +1,7 @@
 #include "GameView.h"
 
 #include "PlayerFactory.h"
+#include "Shop.h"
 
 #include <cstddef>
 #include <ostream>
@@ -25,7 +26,11 @@ void GameView::DrawShop(const GameModel& model, std::ostream& output,
 
     if (!notice.empty())
     {
+<<<<<<< HEAD
+        output << notice;   // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ã‚ªï¿½ï¿½ï¿½ï¿½ï¿½ñ‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ìã•”ï¿½É•\ï¿½ï¿½
+=======
         output << notice;   // © ¯‚ªã‚ª‚Á‚½•ñ‚ð¶‘¤‚Ìã•”‚É•\Ž¦
+>>>>>>> master
     }
     Draw(model, output);
     output << "Lock: " << (shop.IsLocked() ? "ON" : "OFF") << '\n';
@@ -90,11 +95,14 @@ void GameView::DrawFormation(const GameModel& model, int next_floor, std::ostrea
         {
             output << "b" << (i + 1) << ": " << bench[i]->GetName()
                 << "  Star " << bench[i]->GetStar()
-                << "  (" << bench[i]->GetCost() << "G)\n";
+                << "  (" << bench[i]->GetCost() << "G)"
+                << "  Sell " << Tower::Shop::GetSellPrice(bench[i]->GetCost(),
+                                                          bench[i]->GetStar())
+                << "G\n";
         }
     }
 
-    output << "b1-b8: Deploy  p1-p5: Return  0: Back\n";
+    output << "b1-b8: Deploy  p1-p5: Return  s1-s8: Sell  0: Back\n";
     output << "> ";
     DrawOwnedPanel(model, output);
 }
