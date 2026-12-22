@@ -3,8 +3,12 @@
 #include <algorithm>
 #include <utility>
 
+#include "Player.h"
+
 namespace
 {
+    constexpr int MassProductionId = 10; // 量産型。同じキャラを複数編成できる唯一の例外
+
     bool MovePlayer(Party::PlayerList& from, std::size_t index, Party::PlayerList& to)
     {
         if (index >= from.size() || !from[index])
@@ -38,6 +42,17 @@ bool Party::DeployFromBench(Bench& bench, std::size_t benchIndex, int floor)
 {
     if (IsFull(floor) || benchIndex >= bench.Size())
         return false;
+
+    // 同じキャラは同時に1体までしか編成できない（量産型だけ例外）。
+    const auto& candidate = bench.GetMembers()[benchIndex];
+    if (candidate && candidate->GetId() != MassProductionId)
+    {
+        for (const auto& member : mMembers)
+        {
+            if (member && member->GetId() == candidate->GetId())
+                return false;
+        }
+    }
 
     std::shared_ptr<Player> player = bench.Take(benchIndex);
     if (!player)
