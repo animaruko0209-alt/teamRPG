@@ -92,9 +92,11 @@ bool GameController::RunBattle(int floor)
 
 void GameController::VisitShop(Tower::Shop& shop, int target_floor)
 {
+    std::string starNotice;
     while (true)
     {
-        gameview.DrawShop(gamemodel, std::cout);
+        gameview.DrawShop(gamemodel, std::cout, target_floor, starNotice);
+        starNotice.clear();
         std::cout.flush();
 
         char command = '\0';
@@ -143,7 +145,7 @@ void GameController::VisitShop(Tower::Shop& shop, int target_floor)
                                          gamemodel.GetBench(), messages);
                 for (const std::string& message : messages)
                 {
-                    std::cout << message << "\n";
+                    starNotice += message + "\n";
                 }
             }
             else if (result == Tower::ShopResult::NotEnoughGold)
@@ -225,6 +227,29 @@ void GameController::VisitFormation(int target_floor)
                 gamemodel.GetBench(), index, target_floor);
 
             std::cout << (deployed ? "Deployed.\n" : "Cannot deploy.\n");
+        }
+        else if (command[0] == 's' || command[0] == 'S')
+        {
+            // ベンチのキャラを売る。売却額は Shop 側の計算（星に応じて返金）。
+            Bench& bench = gamemodel.GetBench();
+            if (index >= bench.Size())
+            {
+                std::cout << "Cannot sell.\n";
+                continue;
+            }
+            const auto target = bench.GetMembers()[index];
+            const int before = gamemodel.GetExpMoneyData().GetMoney();
+            int gold = before;
+            const int price = gamemodel.GetShop().Sell(
+                target->GetId(), target->GetStar(), gold);
+            if (price <= 0)
+            {
+                std::cout << "Cannot sell.\n";
+                continue;
+            }
+            bench.Remove(index);
+            SyncGold(before, gold);
+            std::cout << target->GetName() << " sold for " << price << "G.\n";
         }
         else if (command[0] == 'p' || command[0] == 'P')
         {
