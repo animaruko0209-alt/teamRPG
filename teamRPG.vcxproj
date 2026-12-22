@@ -167,6 +167,7 @@
     <ClInclude Include="PlayerData.h" />
     <ClInclude Include="PlayerFactory.h" />
     <ClInclude Include="Shop.h" />
+    <ClInclude Include="SidePanel.h" />
     <ClInclude Include="Skill.h" />
     <ClInclude Include="ExpMoneyData.h" />
     <ClInclude Include="Party.h" />

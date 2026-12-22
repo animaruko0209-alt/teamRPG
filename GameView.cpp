@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <ostream>
+#include "SidePanel.h"
 
 void GameView::Draw(const GameModel& model, std::ostream& output) const
 {
@@ -12,11 +13,17 @@ void GameView::Draw(const GameModel& model, std::ostream& output) const
         << "  Party: " << model.GetParty().GetMembers().size() << '\n';
 }
 
-void GameView::DrawShop(const GameModel& model, std::ostream& output) const
+void GameView::DrawShop(const GameModel& model, std::ostream& output, const std::string& notice) const
 {
+    ClearScreen(output);
+
     const Tower::Shop& shop = model.GetShop();
 
     output << "\n=== Shop ===\n";
+    if (!notice.empty())
+    {
+        output << notice;   // © ¯‚ªã‚ª‚Á‚½•ñ‚ð¶‘¤‚Ìã•”‚É•\Ž¦
+    }
     Draw(model, output);
     output << "Lock: " << (shop.IsLocked() ? "ON" : "OFF") << '\n';
 
@@ -39,10 +46,13 @@ void GameView::DrawShop(const GameModel& model, std::ostream& output) const
     output << "1-5: Buy  R: Reroll(" << Tower::RerollCost
         << "G)  L: Lock  F: Formation  0: Leave\n";
     output << "> ";
+    DrawOwnedPanel(model, output);
 }
 
 void GameView::DrawFormation(const GameModel& model, int next_floor, std::ostream& output) const
 {
+    ClearScreen(output);
+
     const Party::PlayerList& party = model.GetParty().GetMembers();
     const Party::PlayerList& bench = model.GetBench().GetMembers();
 
@@ -83,4 +93,5 @@ void GameView::DrawFormation(const GameModel& model, int next_floor, std::ostrea
 
     output << "b1-b8: Deploy  p1-p5: Return  0: Back\n";
     output << "> ";
+    DrawOwnedPanel(model, output);
 }

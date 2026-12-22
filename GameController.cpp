@@ -92,9 +92,11 @@ bool GameController::RunBattle(int floor)
 
 void GameController::VisitShop(Tower::Shop& shop, int target_floor)
 {
+    std::string starNotice;
     while (true)
     {
-        gameview.DrawShop(gamemodel, std::cout);
+        gameview.DrawShop(gamemodel, std::cout, starNotice);
+        starNotice.clear();
         std::cout.flush();
 
         char command = '\0';
@@ -143,7 +145,7 @@ void GameController::VisitShop(Tower::Shop& shop, int target_floor)
                                          gamemodel.GetBench(), messages);
                 for (const std::string& message : messages)
                 {
-                    std::cout << message << "\n";
+                    starNotice += message + "\n";
                 }
             }
             else if (result == Tower::ShopResult::NotEnoughGold)
